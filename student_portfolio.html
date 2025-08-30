@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Portfolio — Your Name</title>
+  <meta name="description" content="Student portfolio showcasing projects, skills, education and contact details." />
+  <style>
+    :root{
+      --accent:#6C63FF;
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071023 0%, #081428 60%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px;max-width:1100px;margin:18px auto}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4dd0e1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042133}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.logo .name{display:none}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 22px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Hero */
+    .hero{display:flex;gap:18px;align-items:flex-start}
+    .avatar{width:120px;height:120px;border-radius:16px;flex-shrink:0;overflow:hidden;border:3px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0 0 6px;font-size:26px}
+    h2{margin:0;font-weight:600;color:var(--muted)}
+    .meta{margin-top:10px;color:var(--muted);font-size:14px}
+
+    /* Projects */
+    .projects{display:grid;gap:12px;margin-top:18px}
+    .project{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .project .thumb{width:72px;height:56px;border-radius:8px;flex-shrink:0;overflow:hidden;background:#062132}
+    .project .thumb img{width:100%;height:100%;object-fit:cover}
+    .project .info{flex:1}
+    .project .info h3{margin:0;font-size:15px}
+    .project .info p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Sidebar */
+    .sidebar .section{margin-bottom:16px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+
+    ul.nostyle{list-style:none;padding:0;margin:0}
+    .edu-item{padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02);margin-bottom:10px}
+
+    /* contact form */
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit;font-size:14px}
+    button.primary{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#041126;font-weight:700;cursor:pointer}
+
+    footer{max-width:1100px;margin:28px auto;color:var(--muted);font-size:13px;padding:10px}
+
+    /* small utilities */
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;background:transparent}
+
+    /* print-friendly */
+    @media print{body{background:white;color:black}header,footer,form{display:none}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">YN</div>
+      <div class="name">
+        <div style="font-weight:700">Your Name</div>
+        <div style="font-size:13px;color:var(--muted)">Student • Computer Science • Class of 2026</div>
+      </div>
+    </div>
+    <div class="controls">
+      <a class="btn-ghost" href="#contact">Contact</a>
+      <a class="btn-ghost" href="#projects">Projects</a>
+      <a class="btn-ghost" href="#resume" download>Download CV</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section>
+        <div class="card hero">
+          <div class="avatar">
+            <!-- Replace src with your photo -->
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Your photo">
+          </div>
+          <div style="flex:1">
+            <h1>Your Name</h1>
+            <h2>Computer Science Student • Web Developer • Designer</h2>
+            <div class="meta">Based in City, Country • Open to internships & freelance • Email: <a href="mailto:you@example.com">you@example.com</a></div>
+
+            <div class="projects" id="projects">
+              <h3 style="margin-top:14px">Highlighted Projects</h3>
+
+              <article class="project">
+                <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="project thumb"></div>
+                <div class="info">
+                  <h3>Project One — Web App</h3>
+                  <p>Short description (2–3 lines). Tech: HTML, CSS, JavaScript. <a href="#">Live</a> • <a href="#">Source</a></p>
+                </div>
+              </article>
+
+              <article class="project">
+                <div class="thumb"><img src="https://images.unsplash.com/photo-1526378721859-9c3b9a1a8d56?q=80&w=800&auto=format&fit=crop" alt="project thumb"></div>
+                <div class="info">
+                  <h3>Project Two — Mobile UI</h3>
+                  <p>Short description. Tools: Figma, React Native. <a href="#">Case</a></p>
+                </div>
+              </article>
+
+              <article class="project">
+                <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="project thumb"></div>
+                <div class="info">
+                  <h3>Project Three — ML Model</h3>
+                  <p>Short description. Tech: Python, scikit-learn. <a href="#">Paper</a></p>
+                </div>
+              </article>
+
+            </div>
+
+            <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <a class="primary" href="#contact" style="text-decoration:none;color:inherit;background:var(--accent);padding:10px 14px;border-radius:10px;">Get in touch</a>
+              <a class="btn-ghost" href="#resume">View resume</a>
+              <div style="margin-left:auto;color:var(--muted);font-size:13px">Last updated: Aug 29, 2025</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin:0 0 8px">About me</h3>
+          <p style="color:var(--muted);margin:0">I am a computer science student interested in full‑stack web development, machine learning and user-centered design. I enjoy building small projects that solve real problems and learning new technologies. Currently looking for internship opportunities for Summer 2026.</p>
+
+          <div style="margin-top:12px" class="badges">
+            <span class="skill">Open to internships</span>
+            <span class="skill">Available remotely</span>
+            <span class="skill">Works in team</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin:0 0 8px">Education</h3>
+          <ul class="nostyle">
+            <li class="edu-item">
+              <strong>B.Sc. Computer Science</strong>
+              <div style="color:var(--muted);font-size:13px">University Name — 2022–2026</div>
+              <div style="margin-top:6px;color:var(--muted);font-size:13px">Relevant courses: Data Structures, Algorithms, Databases, ML.</div>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+      <aside class="sidebar">
+        <div class="card section">
+          <h3 style="margin:0 0 10px">Skills</h3>
+          <div class="skills">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">React</span>
+            <span class="skill">Python</span>
+            <span class="skill">Git</span>
+            <span class="skill">Figma</span>
+            <span class="skill">SQL</span>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h3 style="margin:0 0 10px">Contact</h3>
+          <div style="color:var(--muted);font-size:14px">Email: <a href="mailto:you@example.com">you@example.com</a></div>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">Phone: +91 98765 43210</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted)">Links:</div>
+          <ul style="margin-top:6px">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Portfolio (this page)</a></li>
+          </ul>
+        </div>
+
+        <div class="card section">
+          <h3 style="margin:0 0 10px">Honors & Certificates</h3>
+          <ul class="nostyle">
+            <li style="font-size:13px;color:var(--muted)">University Merit Scholarship</li>
+            <li style="font-size:13px;color:var(--muted)">Coursera: Machine Learning</li>
+          </ul>
+        </div>
+
+        <div class="card section" id="contact">
+          <h3 style="margin:0 0 10px">Message me</h3>
+          <form onsubmit="handleContact(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Email" required />
+            <textarea id="message" rows="4" placeholder="Message" required></textarea>
+            <button class="primary" type="submit">Send</button>
+          </form>
+          <div id="note" style="margin-top:8px;color:var(--muted);font-size:13px"></div>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <div class="card" id="resume" style="margin-top:20px">
+      <h3 style="margin:0 0 8px">Resume</h3>
+      <p style="color:var(--muted);margin:0 0 12px">A compact resume highlighting experience and education. Use the Download CV button in the header to link to your PDF resume.</p>
+      <ol style="color:var(--muted);margin:0 0 0 18px">
+        <li><strong>Intern — ABC Company</strong> — Web development (May 2024 – Jul 2024)</li>
+        <li><strong>Volunteer — Code Club</strong> — Teaching basic programming (2023–Present)</li>
+      </ol>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025 Your Name • Built with HTML &amp; CSS • Designed for screen &amp; print
+  </footer>
+
+  <script>
+    function handleContact(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const message=document.getElementById('message').value.trim();
+      // Demo-only: show a success message instead of sending email
+      const note=document.getElementById('note');
+      note.style.color='lightgreen';
+      note.textContent = `Thanks ${name}! Your message has been recorded (demo).`;
+      e.target.reset();
+      // For real use: integrate with form backend, Formspree, or Netlify Forms
+      console.log('Contact form submitted', {name,email,message});
+    }
+
+    // Small accessibility enhancement: keyboard focus styles
+    document.addEventListener('keyup', (ev) => {
+      if(ev.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
